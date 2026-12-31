@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>New Year</title>
+
+  <!-- WhatsApp / Social Link Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="New Year" />
+  <meta property="og:description" content="Happy New Year, with love." />
+  <meta property="og:url" content="https://papaya-bonbon-02503b.netlify.app/" />
+  <meta property="og:image" content="https://papaya-bonbon-02503b.netlify.app/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="New Year" />
+  <meta name="twitter:description" content="Happy New Year, with love." />
+  <meta name="twitter:image" content="https://papaya-bonbon-02503b.netlify.app/preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --burgundy-dark: #3b090d;
+      --burgundy: #521015;
+      --burgundy-rich: #6b151b;
+      --burgundy-soft: #7f1d24;
+      --cream: #f4ece0;
+      --cream-warm: #ede2d0;
+      --cream-light: #faf5ec;
+      --ink: #2b1614;
+      --gold: #d4a64a;
+      --pine: #244028;
+      --pine-light: #355a36;
+      --berry: #8f1419;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: #240507;
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       MOBILE-FIRST CENTERED SHELL
+       ========================================= */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    /* =========================================
+       1. LOCK SCREEN (CABLE-KNIT BACKGROUND)
+       ========================================= */
+    #lock-screen {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 24px 0;
+      text-align: center;
+      color: var(--burgundy);
+      background-color: #ece4d8;
+      /* Cozy cream cable-knit sweater texture */
+      background-image:
+        radial-gradient(ellipse 14px 22px at 14px 16px, rgba(255,255,255,0.65) 0%, rgba(214,202,184,0.35) 55%, rgba(168,150,128,0.22) 78%, transparent 82%),
+        radial-gradient(ellipse 14px 22px at 42px 38px, rgba(255,255,255,0.65) 0%, rgba(214,202,184,0.35) 55%, rgba(168,150,128,0.22) 78%, transparent 82%),
+        repeating-linear-gradient(90deg,
+          rgba(165,148,128,0.10) 0px,
+          rgba(255,255,255,0.35) 8px,
+          rgba(165,148,128,0.18) 14px,
+          rgba(255,255,255,0.25) 22px,
+          rgba(165,148,128,0.10) 28px
+        ),
+        repeating-linear-gradient(45deg,
+          transparent 0px,
+          transparent 9px,
+          rgba(175,158,136,0.12) 10px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(-45deg,
+          transparent 0px,
+          transparent 9px,
+          rgba(255,255,255,0.26) 10px,
+          transparent 12px
+        );
+      background-size: 56px 44px, 56px 44px, 56px 100%, 28px 28px, 28px 28px;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+
+    .lock-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      margin-top: 8px;
+      z-index: 2;
+    }
+
+    /* Burgundy Banner with Teddy Bear */
+    .year-banner {
+      position: relative;
+      width: min(330px, 92%);
+      height: 122px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #641419 0%, #480c10 100%);
+      box-shadow:
+        0 14px 28px rgba(45, 8, 10, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 28px;
+      overflow: visible;
+    }
+
+    .year-banner h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .teddy-svg {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 108px;
+      height: 132px;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+
+    /* Prompt & Password Form */
+    .lock-prompt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .lock-prompt h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.65rem;
+      font-weight: 700;
+      color: #561116;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+    }
+
+    .lock-prompt .subtitle {
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #4b1d1f;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .unlock-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .password-input {
+      width: min(275px, 82%);
+      height: 48px;
+      border-radius: 999px;
+      border: 1.5px solid #8a5648;
+      background: rgba(250, 244, 234, 0.72);
+      color: #3f0e11;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.14em;
+      outline: none;
+      backdrop-filter: blur(2px);
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .password-input::placeholder {
+      color: #6b3b36;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .password-input:focus {
+      border-color: #561116;
+      background: rgba(255, 251, 245, 0.9);
+      box-shadow: 0 0 0 4px rgba(86, 17, 22, 0.14);
+    }
+
+    .password-input.shake {
+      animation: shake 0.42s ease;
+      border-color: #b11d24;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .unlock-btn {
+      width: 162px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid #8a5648;
+      background: rgba(250, 244, 234, 0.75);
+      color: #3f0e11;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .unlock-btn:hover {
+      background: #561116;
+      color: #faf4ea;
+      border-color: #561116;
+      box-shadow: 0 8px 18px rgba(86, 17, 22, 0.28);
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.96);
+    }
+
+    .error-msg {
+      min-height: 20px;
+      font-size: 0.96rem;
+      font-style: italic;
+      color: #9e161d;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .error-msg.visible {
+      opacity: 1;
+    }
+
+    /* Bottom Christmas Tree */
+    .tree-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+      line-height: 0;
+    }
+
+    .christmas-tree-svg {
+      width: 265px;
+      max-width: 82%;
+      height: auto;
+      filter: drop-shadow(0 10px 18px rgba(32, 16, 10, 0.28));
+    }
+
+    .twinkle {
+      animation: twinkle 2.2s ease-in-out infinite alternate;
+    }
+    .twinkle:nth-child(2n) { animation-delay: 0.7s; }
+    .twinkle:nth-child(3n) { animation-delay: 1.4s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* =========================================
+       2. MAIN UNLOCKED PAGE (CORDUROY BURGUNDY)
+       ========================================= */
+    #main-content {
+      display: none;
+      position: relative;
+      width: 100%;
+      padding: 36px 20px 84px;
+      background-color: #3f0a0e;
+      /* Dark burgundy vertically ribbed corduroy texture */
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 2, 3, 0.42) 0px,
+          rgba(16, 2, 3, 0.42) 2px,
+          rgba(116, 28, 35, 0.28) 3px,
+          rgba(82, 16, 21, 0.16) 5px,
+          rgba(16, 2, 3, 0.34) 7px
+        ),
+        radial-gradient(circle at 50% 0%, rgba(140, 32, 38, 0.32), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(20, 2, 4, 0.6), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    #main-content.visible {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 1;
+    }
+
+    /* Floating subtle sparkles */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      max-width: 460px;
+      margin: 0 auto;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 244, 224, 0.65);
+      box-shadow: 0 0 6px rgba(255, 226, 173, 0.75);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .section {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       SECTION 1: LACE-BORDERED LETTER CARD
+       ========================================= */
+    .lace-card-outer {
+      position: relative;
+      width: min(376px, 96%);
+      padding: 28px;
+      margin-bottom: 56px;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Scalloped vintage crochet lace border around the cream card */
+    .lace-border-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 12px 0, var(--cream-light) 9px, transparent 10px) top left / 24px 20px repeat-x,
+        radial-gradient(circle at 12px 20px, var(--cream-light) 9px, transparent 10px) bottom left / 24px 20px repeat-x,
+        radial-gradient(circle at 0 12px, var(--cream-light) 9px, transparent 10px) top left / 20px 24px repeat-y,
+        radial-gradient(circle at 20px 12px, var(--cream-light) 9px, transparent 10px) top right / 20px 24px repeat-y;
+      background-color: transparent;
+      pointer-events: none;
+    }
+
+    .lace-card-frame {
+      position: relative;
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow:
+        0 0 0 6px #efe6d5,
+        0 0 0 9px rgba(132, 96, 62, 0.22),
+        0 0 0 15px #f7f0e3,
+        0 0 0 17px rgba(132, 96, 62, 0.16);
+      background-image:
+        radial-gradient(rgba(120, 88, 56, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, #f6efe2 0%, #efe4d2 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    /* Decorative eyelet lace dots */
+    .lace-eyelets {
+      position: absolute;
+      inset: 6px;
+      border: 1.5px dashed rgba(138, 104, 72, 0.35);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .letter-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 196px;
+      height: auto;
+      z-index: 4;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+    }
+
+    .letter-inner {
+      position: relative;
+      z-index: 2;
+      padding: 78px 22px 46px;
+      text-align: center;
+      color: #461215;
+    }
+
+    .letter-inner h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.65rem;
+      font-weight: 700;
+      color: #5b1116;
+      margin-bottom: 18px;
+      line-height: 1.1;
+    }
+
+    .letter-inner p {
+      font-size: 1.24rem;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #361816;
+      margin-bottom: 16px;
+    }
+
+    .letter-inner p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .corner-holly {
+      position: absolute;
+      bottom: 8px;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    .corner-holly.left { left: 6px; }
+    .corner-holly.right { right: 6px; transform: scaleX(-1); }
+
+    /* =========================================
+       SECTION 2: PLAY OUR SONG (VINYL PLAYER)
+       ========================================= */
+    .music-section {
+      margin: 12px 0 64px;
+      text-align: center;
+    }
+
+    .script-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #fffaf2;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+
+    .vinyl-btn {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 50%;
+      outline: none;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.58));
+      transition: transform 0.25s ease;
+    }
+
+    .vinyl-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        conic-gradient(
+          from 35deg,
+          rgba(255, 220, 220, 0.26) 0deg,
+          rgba(80, 10, 12, 0) 28deg,
+          rgba(40, 4, 6, 0.35) 75deg,
+          rgba(255, 210, 210, 0.22) 128deg,
+          rgba(80, 10, 12, 0) 168deg,
+          rgba(255, 225, 225, 0.24) 220deg,
+          rgba(40, 4, 6, 0.35) 275deg,
+          rgba(255, 210, 210, 0.2) 320deg,
+          rgba(255, 220, 220, 0.26) 360deg
+        ),
+        repeating-radial-gradient(
+          circle at center,
+          #4b090d 0px,
+          #4b090d 2px,
+          #6a1116 3px,
+          #3e070a 4px
+        );
+      border: 2px solid rgba(255, 200, 200, 0.14);
+      animation: spin 11s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-label {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fcf6ec, #e8dac4);
+      box-shadow: inset 0 0 8px rgba(72, 16, 20, 0.22), 0 0 0 3px #2e0406;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #5b1116;
+    }
+
+    .vinyl-label span {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .vinyl-play-icon {
+      font-size: 0.9rem;
+      line-height: 1;
+      margin-left: 2px;
+    }
+
+    .song-status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 236, 224, 0.8);
+    }
+
+    /* =========================================
+       SECTION 3: 12-MONTH MEMORIES TIMELINE
+       ========================================= */
+    .timeline-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 54px;
+      margin-bottom: 72px;
+    }
+
+    .month-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .month-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #fffaf2;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Cream frame patterned with black 4-point sparkle stars */
+    .star-frame {
+      position: relative;
+      width: min(268px, 82%);
+      padding: 22px;
+      background-color: #f0e6d5;
+      border-radius: 3px;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.52);
+      /* Pattern of crisp 4-point stars */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 2 L15.2 10.8 L24 13 L15.2 15.2 L13 24 L10.8 15.2 L2 13 L10.8 10.8 Z' fill='%23181210'/%3E%3C/svg%3E");
+      background-size: 26px 26px;
+      background-position: center;
+    }
+
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #1f1414;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-slot:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(140, 38, 44, 0.55), transparent 60%),
+        linear-gradient(155deg, #2b1416 0%, #170a0b 100%);
+    }
+
+    .photo-placeholder.bw {
+      background:
+        radial-gradient(circle at 60% 30%, rgba(145, 145, 145, 0.35), transparent 60%),
+        linear-gradient(160deg, #323232 0%, #141414 100%);
+    }
+
+    .photo-placeholder .icon {
+      font-size: 1.9rem;
+      opacity: 0.9;
+    }
+
+    .photo-placeholder .label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: #fff8ed;
+    }
+
+    .photo-placeholder .hint {
+      font-size: 0.86rem;
+      font-style: italic;
+      opacity: 0.72;
+      max-width: 150px;
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 18px 10px 8px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.68), transparent);
+      color: #fffaf2;
+      font-size: 0.9rem;
+      font-style: italic;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-slot:hover .photo-caption {
+      opacity: 1;
+    }
+
+    /* =========================================
+       SECTION 4: SECRET MESSAGE GIFT REVEAL
+       ========================================= */
+    .secret-section {
+      margin-top: 10px;
+      text-align: center;
+      min-height: 410px;
+      justify-content: flex-start;
+    }
+
+    .gift-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .gift-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      outline: none;
+      transition: transform 0.3s ease, opacity 0.45s ease;
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.04) rotate(-1deg);
+    }
+
+    .gift-btn:active {
+      transform: scale(0.95);
+    }
+
+    .gift-svg {
+      width: 215px;
+      height: auto;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .tap-label {
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.9;
+    }
+
+    /* Revealed deckle-edged wax-sealed note */
+    .secret-note {
+      position: relative;
+      width: min(296px, 88%);
+      padding: 66px 28px 54px;
+      margin-top: 18px;
+      background:
+        radial-gradient(rgba(140, 118, 92, 0.08) 1px, transparent 1px),
+        linear-gradient(165deg, #f7f3ea 0%, #ebe3d3 100%);
+      background-size: 14px 14px, 100% 100%;
+      color: #361816;
+      border-radius: 10px;
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.58),
+        inset 0 0 26px rgba(132, 105, 76, 0.14);
+      display: none;
+      transform: scale(0.85) translateY(20px);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .secret-note.open {
+      display: block;
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .secret-note p {
+      font-size: 1.24rem;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.58;
+      margin-bottom: 18px;
+    }
+
+    .secret-note p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .wax-seal-svg {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.38));
+    }
+
+    .note-star-sticker {
+      position: absolute;
+      left: -18px;
+      bottom: -18px;
+      width: 68px;
+      height: 68px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.42));
+      transform: rotate(-10deg);
+    }
+
+    .note-tree-sticker {
+      position: absolute;
+      right: -26px;
+      bottom: -24px;
+      width: 82px;
+      height: auto;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .footer-note {
+      margin-top: 44px;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(244, 236, 224, 0.6);
+      letter-spacing: 0.05em;
+    }
+
+    /* Hidden file input for previewing local photos directly in the browser */
+    #photo-picker {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- ========================================
+         LOCK SCREEN
+         ======================================== -->
+    <section id="lock-screen" aria-label="Password Lock Screen">
+      <div class="lock-top">
+        <!-- Burgundy Banner + Teddy Bear -->
+        <div class="year-banner">
+          <h1>New Year</h1>
+          <svg class="teddy-svg" viewBox="0 0 120 150" aria-hidden="true">
+            <!-- Ears -->
+            <circle cx="38" cy="30" r="14" fill="#9c6a43"/>
+            <circle cx="38" cy="30" r="7" fill="#c7956d"/>
+            <circle cx="82" cy="30" r="14" fill="#9c6a43"/>
+            <circle cx="82" cy="30" r="7" fill="#c7956d"/>
+            <!-- Head -->
+            <ellipse cx="60" cy="48" rx="28" ry="25" fill="#aa754c"/>
+            <ellipse cx="60" cy="54" rx="12" ry="9" fill="#d8ab84"/>
+            <!-- Eyes & Nose -->
+            <circle cx="50" cy="44" r="3" fill="#23120c"/>
+            <circle cx="70" cy="44" r="3" fill="#23120c"/>
+            <ellipse cx="60" cy="51" rx="4.5" ry="3.2" fill="#2d1710"/>
+            <path d="M56 57 Q60 61 64 57" fill="none" stroke="#2d1710" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Sweater Arms -->
+            <path d="M35 76 Q18 90 22 108 L34 108 Q36 94 42 88 Z" fill="#f2ece2" stroke="#d9d0c1" stroke-width="1"/>
+            <path d="M85 76 Q102 90 98 108 L86 108 Q84 94 78 88 Z" fill="#f2ece2" stroke="#d9d0c1" stroke-width="1"/>
+            <!-- Paws -->
+            <circle cx="28" cy="110" r="8" fill="#aa754c"/>
+            <circle cx="92" cy="110" r="8" fill="#aa754c"/>
+            <!-- Legs -->
+            <ellipse cx="44" cy="130" rx="12" ry="15" fill="#9c6a43"/>
+            <ellipse cx="76" cy="130" rx="12" ry="15" fill="#9c6a43"/>
+            <ellipse cx="44" cy="134" rx="7" ry="8" fill="#d1a47e"/>
+            <ellipse cx="76" cy="134" rx="7" ry="8" fill="#d1a47e"/>
+            <!-- Nordic Sweater Body -->
+            <rect x="33" y="70" width="54" height="52" rx="14" fill="#f4eee4"/>
+            <rect x="33" y="80" width="54" height="10" fill="#7c181d"/>
+            <rect x="33" y="100" width="54" height="9" fill="#7c181d"/>
+            <path d="M38 85 L43 81 L48 85 L53 81 L58 85 L63 81 L68 85 L73 81 L78 85 L83 81" fill="none" stroke="#f4eee4" stroke-width="1.6"/>
+            <path d="M38 104 L44 101 L50 104 L56 101 L62 104 L68 101 L74 104 L80 101" fill="none" stroke="#f4eee4" stroke-width="1.4"/>
+            <!-- Scarf/Collar -->
+            <rect x="36" y="67" width="48" height="8" rx="4" fill="#8b1b21"/>
+          </svg>
+        </div>
+
+        <!-- Prompt + Password Input -->
+        <div class="lock-prompt">
+          <h2>Happy New Year</h2>
+          <p class="subtitle">Type the password to open it</p>
+          <form class="unlock-form" id="unlock-form" autocomplete="off">
+            <input
+              type="password"
+              id="password-input"
+              class="password-input"
+              placeholder="password"
+              inputmode="numeric"
+              aria-label="Password"
+            />
+            <button type="submit" class="unlock-btn">Unlock</button>
+            <div class="error-msg" id="error-msg">Wrong password — try again ♥</div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Decorated Christmas Tree -->
+      <div class="tree-wrap" aria-hidden="true">
+        <svg class="christmas-tree-svg" viewBox="0 0 260 280">
+          <!-- Trunk -->
+          <rect x="115" y="242" width="30" height="36" rx="3" fill="#4e2e1d"/>
+          <!-- Layered Pine Foliage -->
+          <path d="M130 48 L62 128 L198 128 Z" fill="#1f3b21"/>
+          <path d="M130 88 L42 184 L218 184 Z" fill="#254827"/>
+          <path d="M130 132 L24 246 L236 246 Z" fill="#1d391f"/>
+          <!-- Soft Highlights -->
+          <path d="M130 62 L78 122 L118 120 Z" fill="#2f5a30" opacity="0.55"/>
+          <path d="M130 104 L62 178 L112 174 Z" fill="#2f5a30" opacity="0.5"/>
+          <path d="M130 150 L44 238 L108 232 Z" fill="#2b522d" opacity="0.45"/>
+          <!-- Garland Strings -->
+          <path d="M88 112 Q130 128 172 112" fill="none" stroke="#d4a64a" stroke-width="2" opacity="0.8"/>
+          <path d="M64 166 Q130 190 196 166" fill="none" stroke="#d4a64a" stroke-width="2.2" opacity="0.8"/>
+          <path d="M44 222 Q130 248 216 222" fill="none" stroke="#d4a64a" stroke-width="2.5" opacity="0.8"/>
+          <!-- Red & Gold Ornaments -->
+          <circle cx="110" cy="118" r="8" fill="#8f181f"/>
+          <circle cx="152" cy="114" r="7" fill="#d4a64a"/>
+          <circle cx="88" cy="164" r="9" fill="#d4a64a"/>
+          <circle cx="132" cy="158" r="9" fill="#8f181f"/>
+          <circle cx="176" cy="170" r="8" fill="#9c1b22"/>
+          <circle cx="72" cy="224" r="10" fill="#8f181f"/>
+          <circle cx="116" cy="212" r="9" fill="#d4a64a"/>
+          <circle cx="158" cy="226" r="10" fill="#8f181f"/>
+          <circle cx="198" cy="218" r="8" fill="#d4a64a"/>
+          <!-- Twinkling Lights -->
+          <circle class="twinkle" cx="128" cy="96" r="3.5" fill="#fff2b3"/>
+          <circle class="twinkle" cx="98" cy="142" r="3.2" fill="#fff2b3"/>
+          <circle class="twinkle" cx="160" cy="144" r="3.5" fill="#fff2b3"/>
+          <circle class="twinkle" cx="76" cy="196" r="3.4" fill="#fff2b3"/>
+          <circle class="twinkle" cx="144" cy="194" r="3.6" fill="#fff2b3"/>
+          <circle class="twinkle" cx="186" cy="198" r="3.2" fill="#fff2b3"/>
+          <circle class="twinkle" cx="102" cy="236" r="3.4" fill="#fff2b3"/>
+          <circle class="twinkle" cx="180" cy="238" r="3.4" fill="#fff2b3"/>
+          <!-- Glossy Burgundy Top Bow -->
+          <g transform="translate(130, 42)">
+            <path d="M-4 4 C-26 -24 -52 -6 -40 16 C-30 28 -10 14 -4 8 Z" fill="#7c1117"/>
+            <path d="M4 4 C26 -24 52 -6 40 16 C30 28 10 14 4 8 Z" fill="#7c1117"/>
+            <path d="M-8 10 L-28 54 L-12 46 L-2 16 Z" fill="#630c11"/>
+            <path d="M8 10 L28 54 L12 46 L2 16 Z" fill="#630c11"/>
+            <ellipse cx="0" cy="6" rx="11" ry="9" fill="#9c1820"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========================================
+         MAIN UNLOCKED EXPERIENCE
+         ======================================== -->
+    <main id="main-content">
+      <div class="sparkles-layer" id="sparkles-layer" aria-hidden="true"></div>
+
+      <!-- SECTION 1: NEW YEAR LETTER CARD -->
+      <section class="section reveal in-view">
+        <div class="lace-card-outer">
+          <div class="lace-border-layer" aria-hidden="true"></div>
+
+          <!-- Top Satin Bow + Pine Sprigs -->
+          <svg class="letter-bow" viewBox="0 0 220 96" aria-hidden="true">
+            <!-- Pine Sprigs -->
+            <g stroke="#244225" stroke-width="2.2" stroke-linecap="round">
+              <path d="M82 54 L28 38"/><path d="M60 47 L42 28"/><path d="M60 47 L40 58"/>
+              <path d="M74 52 L56 32"/><path d="M74 52 L54 66"/>
+              <path d="M138 54 L192 38"/><path d="M160 47 L178 28"/><path d="M160 47 L180 58"/>
+              <path d="M146 52 L164 32"/><path d="M146 52 L166 66"/>
+            </g>
+            <!-- Red Berries -->
+            <circle cx="58" cy="40" r="4.5" fill="#96161d"/>
+            <circle cx="48" cy="48" r="4" fill="#b41e26"/>
+            <circle cx="162" cy="40" r="4.5" fill="#96161d"/>
+            <circle cx="172" cy="48" r="4" fill="#b41e26"/>
+            <!-- Ribbon Bow -->
+            <path d="M108 38 C82 2 44 18 58 48 C68 64 96 52 108 42 Z" fill="#7a1117"/>
+            <path d="M112 38 C138 2 176 18 162 48 C152 64 124 52 112 42 Z" fill="#7a1117"/>
+            <path d="M102 44 L80 90 L98 80 L108 48 Z" fill="#5e0c11"/>
+            <path d="M118 44 L140 90 L122 80 L112 48 Z" fill="#5e0c11"/>
+            <ellipse cx="110" cy="40" rx="13" ry="10" fill="#9a1921"/>
+          </svg>
+
+          <div class="lace-card-frame">
+            <div class="lace-eyelets" aria-hidden="true"></div>
+            <div class="letter-inner">
+              <h2 id="letter-title">Happy New Year</h2>
+              <div id="letter-body"></div>
+            </div>
+
+            <!-- Bottom Corner Holly Sprigs -->
+            <svg class="corner-holly left" viewBox="0 0 70 70" aria-hidden="true">
+              <path d="M6 64 Q26 42 52 46" fill="none" stroke="#244225" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M14 54 L10 34 M22 48 L22 30 M32 46 L40 30 M24 52 L42 60" stroke="#2c512d" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="46" r="3.6" fill="#96161d"/>
+              <circle cx="27" cy="52" r="3.3" fill="#b41e26"/>
+            </svg>
+            <svg class="corner-holly right" viewBox="0 0 70 70" aria-hidden="true">
+              <path d="M6 64 Q26 42 52 46" fill="none" stroke="#244225" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M14 54 L10 34 M22 48 L22 30 M32 46 L40 30 M24 52 L42 60" stroke="#2c512d" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="46" r="3.6" fill="#96161d"/>
+              <circle cx="27" cy="52" r="3.3" fill="#b41e26"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: VINYL MUSIC PLAYER -->
+      <section class="section music-section reveal">
+        <h2 class="script-heading">Play our song</h2>
+        <button class="vinyl-btn" id="vinyl-btn" type="button" aria-label="Play or pause our song">
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-label">
+              <span id="song-label">Christmas</span>
+              <span class="vinyl-play-icon" id="play-icon">▶</span>
+            </div>
+          </div>
+        </button>
+        <p class="song-status" id="song-status">Tap the record to play</p>
+        <audio id="audio-player" loop preload="auto"></audio>
+      </section>
+
+      <!-- SECTION 3: 12-MONTH MEMORIES TIMELINE -->
+      <section class="section timeline-section" id="timeline"></section>
+
+      <!-- SECTION 4: SECRET MESSAGE GIFT REVEAL -->
+      <section class="section secret-section reveal">
+        <h2 class="script-heading">My secret message</h2>
+
+        <div class="gift-stage">
+          <button class="gift-btn" id="gift-btn" type="button" aria-label="Open secret message">
+            <!-- Tartan Plaid Gift Box -->
+            <svg class="gift-svg" viewBox="0 0 220 220">
+              <defs>
+                <pattern id="tartan" width="44" height="44" patternUnits="userSpaceOnUse">
+                  <rect width="44" height="44" fill="#8b1b1f"/>
+                  <rect x="14" width="12" height="44" fill="#23422a" opacity="0.88"/>
+                  <rect y="14" width="44" height="12" fill="#23422a" opacity="0.88"/>
+                  <rect x="19" width="2" height="44" fill="#e9dfc9" opacity="0.85"/>
+                  <rect y="19" width="44" height="2" fill="#e9dfc9" opacity="0.85"/>
+                  <rect x="5" width="3" height="44" fill="#d4a64a" opacity="0.72"/>
+                  <rect y="5" width="44" height="3" fill="#d4a64a" opacity="0.72"/>
+                </pattern>
+              </defs>
+              <!-- White sticker outline -->
+              <rect x="26" y="76" width="168" height="132" rx="14" fill="#fff"/>
+              <path d="M110 76 C68 20 26 42 56 80 Z" fill="#fff"/>
+              <path d="M110 76 C152 20 194 42 164 80 Z" fill="#fff"/>
+              <!-- Box body -->
+              <rect x="34" y="96" width="152" height="104" rx="4" fill="url(#tartan)" stroke="#2c1210" stroke-width="2"/>
+              <!-- Lid -->
+              <rect x="28" y="80" width="164" height="26" rx="4" fill="url(#tartan)" stroke="#2c1210" stroke-width="2"/>
+              <!-- Ribbon vertical -->
+              <rect x="98" y="80" width="24" height="120" fill="#7c1117" opacity="0.92"/>
+              <rect x="103" y="80" width="2" height="120" fill="#d4a64a" opacity="0.7"/>
+              <rect x="115" y="80" width="2" height="120" fill="#d4a64a" opacity="0.7"/>
+              <!-- Bow -->
+              <path d="M110 78 C72 28 36 48 64 80 Z" fill="url(#tartan)" stroke="#3d0b0d" stroke-width="2"/>
+              <path d="M110 78 C148 28 184 48 156 80 Z" fill="url(#tartan)" stroke="#3d0b0d" stroke-width="2"/>
+              <ellipse cx="110" cy="76" rx="14" ry="11" fill="#8b1b1f" stroke="#d4a64a" stroke-width="1.5"/>
+              <!-- Gift Tag -->
+              <g transform="translate(132, 108) rotate(12)">
+                <rect x="0" y="0" width="38" height="58" rx="6" fill="#f6efe2" stroke="#b39b7a" stroke-width="1.5"/>
+                <circle cx="19" cy="10" r="3" fill="#8b1b1f"/>
+                <path d="M19 32 L14 26 A4 4 0 0 1 19 22 A4 4 0 0 1 24 26 Z" fill="#9c1820"/>
+                <line x1="9" y1="44" x2="29" y2="44" stroke="#9e8260" stroke-width="1.6"/>
+              </g>
+            </svg>
+            <span class="tap-label">Tap to open</span>
+          </button>
+
+          <!-- Revealed Wax-Sealed Secret Note -->
+          <div class="secret-note" id="secret-note">
+            <!-- Heart Wax Seal -->
+            <svg class="wax-seal-svg" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 70 C10 50 8 18 28 12 C34 10 38 15 40 20 C42 15 46 10 52 12 C72 18 70 50 40 70 Z" fill="#871016"/>
+              <path d="M40 62 C18 46 16 22 30 18 C35 17 38 21 40 25 C42 21 45 17 50 18 C64 22 62 46 40 62 Z" fill="#63080d" stroke="#ab1d24" stroke-width="1.5"/>
+              <path d="M26 26 Q32 18 37 22" fill="none" stroke="rgba(255,215,215,0.45)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+
+            <div id="secret-body"></div>
+
+            <!-- Gold Star Sticker -->
+            <svg class="note-star-sticker" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 4 L40 23 L60 25 L45 38 L49 58 L32 47 L15 58 L19 38 L4 25 L24 23 Z" fill="#d9a841" stroke="#fff4d1" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M32 10 L36 25 L32 34 L28 25 Z" fill="#f7d678" opacity="0.65"/>
+            </svg>
+
+            <!-- Mini Christmas Tree Sticker -->
+            <svg class="note-tree-sticker" viewBox="0 0 90 110" aria-hidden="true">
+              <rect x="39" y="88" width="12" height="18" fill="#4e2e1d"/>
+              <path d="M45 14 L18 52 L72 52 Z" fill="#1f3b21"/>
+              <path d="M45 34 L12 72 L78 72 Z" fill="#254827"/>
+              <path d="M45 52 L6 90 L84 90 Z" fill="#1d391f"/>
+              <circle cx="45" cy="14" r="6" fill="#d9a841"/>
+              <circle cx="34" cy="48" r="3.5" fill="#a81d25"/>
+              <circle cx="56" cy="54" r="3.5" fill="#d9a841"/>
+              <circle cx="28" cy="74" r="4" fill="#d9a841"/>
+              <circle cx="62" cy="76" r="4" fill="#a81d25"/>
+              <circle cx="44" cy="68" r="3" fill="#fff2b3"/>
+              <circle cx="46" cy="84" r="3.5" fill="#a81d25"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="footer-note">Made with love for a whole new year together ♥</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Local photo picker (so you can click any month frame to preview your own photos) -->
+  <input type="file" id="photo-picker" accept="image/*" />
+
+  <script>
+    /* ============================================================
+       EASY CUSTOMIZATION CONFIG — Edit everything right here!
+       ============================================================ */
+    const CONFIG = {
+      // 1. Password to unlock the site
+      password: "2027",
+
+      // 2. Greeting letter card
+      letterTitle: "Happy New Year",
+      letterParagraphs: [
+        "My love! I hope this year brings you all the happiness you deserve.",
+        "I'm so grateful to have you in my life, and I hope we make a million more beautiful memories together.",
+        "No matter what this year brings, I want you by my side. I love you endlessly.",
+        "Here's to us and to many more years together."
+      ],
+
+      // 3. Music player (paste an MP3 URL or local file like "song.mp3").
+      //    If left empty, a cozy built-in music-box melody plays automatically!
+      songLabel: "Christmas",
+      songUrl: "",
+
+      // 4. 12-Month memories — paste image URLs or local paths (e.g. "photos/jan.jpg").
+      //    You can also tap any photo frame on the page to preview a photo from your device.
+      memories: [
+        { month: "January",   image: "", caption: "Where our year began",     bw: false },
+        { month: "February",  image: "", caption: "Cold days, warm hearts",   bw: true  },
+        { month: "March",     image: "", caption: "Every laugh with you",     bw: false },
+        { month: "April",     image: "", caption: "Springtime memories",      bw: true  },
+        { month: "May",       image: "", caption: "My favorite company",      bw: false },
+        { month: "June",      image: "", caption: "Chasing sunsets together", bw: false },
+        { month: "July",      image: "", caption: "Summer rides & smiles",    bw: false },
+        { month: "August",    image: "", caption: "Forever kind of vibe",     bw: true  },
+        { month: "September", image: "", caption: "Still falling for you",    bw: false },
+        { month: "October",   image: "", caption: "Cozy autumn nights",       bw: false },
+        { month: "November",  image: "", caption: "Grateful for every moment",bw: true  },
+        { month: "December",  image: "", caption: "Ending the year with you", bw: false }
+      ],
+
+      // 5. Secret message revealed inside the gift box
+      secretParagraphs: [
+        "If I could choose one person to have in every lifetime, it would always be you.",
+        "You're my favorite part of every year, and my wish for every year to come."
+      ]
+    };
+
+    /* ============================================================
+       RENDER CONTENT
+       ============================================================ */
+    document.getElementById("letter-title").textContent = CONFIG.letterTitle;
+    document.getElementById("letter-body").innerHTML = CONFIG.letterParagraphs
+      .map(p => `<p>${p}</p>`)
+      .join("");
+
+    document.getElementById("song-label").textContent = CONFIG.songLabel;
+
+    document.getElementById("secret-body").innerHTML = CONFIG.secretParagraphs
+      .map(p => `<p>${p}</p>`)
+      .join("");
+
+    // Render 12-month timeline
+    const timelineEl = document.getElementById("timeline");
+    const photoPicker = document.getElementById("photo-picker");
+    let activeSlot = null;
+
+    CONFIG.memories.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "month-card reveal";
+
+      const innerMedia = item.image
+        ? `<img src="${item.image}" alt="${item.month} memory" loading="lazy" />
+           <span class="photo-caption">${item.caption}</span>`
+        : `<div class="photo-placeholder ${item.bw ? "bw" : ""}">
+             <span class="icon">✦</span>
+             <span class="label">${item.month}</span>
+             <span class="hint">Tap to add a photo</span>
+           </div>`;
+
+      card.innerHTML = `
+        <h3 class="month-title">${item.month}</h3>
+        <div class="star-frame">
+          <div class="photo-slot" role="button" tabindex="0" aria-label="Add or change ${item.month} photo">
+            ${innerMedia}
+          </div>
+        </div>
+      `;
+
+      const slot = card.querySelector(".photo-slot");
+      slot.addEventListener("click", () => {
+        activeSlot = { el: slot, caption: item.caption, month: item.month };
+        photoPicker.click();
+      });
+
+      timelineEl.appendChild(card);
+    });
+
+    photoPicker.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeSlot) return;
+      const url = URL.createObjectURL(file);
+      activeSlot.el.innerHTML = `
+        <img src="${url}" alt="${activeSlot.month} memory" />
+        <span class="photo-caption">${activeSlot.caption}</span>
+      `;
+      photoPicker.value = "";
+    });
+
+    /* ============================================================
+       FLOATING SPARKLES
+       ============================================================ */
+    const sparklesLayer = document.getElementById("sparkles-layer");
+    for (let i = 0; i < 22; i++) {
+      const dot = document.createElement("span");
+      dot.className = "sparkle-dot";
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.animationDuration = `${7 + Math.random() * 9}s`;
+      dot.style.animationDelay = `${Math.random() * 8}s`;
+      dot.style.width = dot.style.height = `${2 + Math.random() * 2.5}px`;
+      sparklesLayer.appendChild(dot);
+    }
+
+    /* ============================================================
+       LOCK SCREEN UNLOCK LOGIC
+       ============================================================ */
+    const lockScreen = document.getElementById("lock-screen");
+    const mainContent = document.getElementById("main-content");
+    const unlockForm = document.getElementById("unlock-form");
+    const passwordInput = document.getElementById("password-input");
+    const errorMsg = document.getElementById("error-msg");
+
+    unlockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = passwordInput.value.trim();
+
+      if (val === CONFIG.password) {
+        errorMsg.classList.remove("visible");
+        lockScreen.classList.add("unlocked");
+        mainContent.classList.add("visible");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        observeReveals();
+      } else {
+        passwordInput.classList.remove("shake");
+        void passwordInput.offsetWidth; // trigger reflow
+        passwordInput.classList.add("shake");
+        errorMsg.classList.add("visible");
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    });
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATIONS
+       ============================================================ */
+    function observeReveals() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    }
+
+    /* ============================================================
+       VINYL RECORD MUSIC PLAYER (MP3 OR BUILT-IN MUSIC BOX)
+       ============================================================ */
+    const vinylBtn = document.getElementById("vinyl-btn");
+    const vinylDisc = document.getElementById("vinyl-disc");
+    const playIcon = document.getElementById("play-icon");
+    const songStatus = document.getElementById("song-status");
+    const audioPlayer = document.getElementById("audio-player");
+
+    let isPlaying = false;
+    let audioCtx = null;
+    let melodyTimer = null;
+
+    if (CONFIG.songUrl) {
+      audioPlayer.src = CONFIG.songUrl;
+    }
+
+    // Gentle festive music-box loop fallback when no MP3 is provided
+    const MELODY = [
+      [523.25, 0.38], [659.25, 0.38], [783.99, 0.56], [659.25, 0.38],
+      [698.46, 0.38], [587.33, 0.38], [523.25, 0.72],
+      [587.33, 0.38], [659.25, 0.38], [698.46, 0.56], [659.25, 0.38],
+      [587.33, 0.38], [523.25, 0.38], [493.88, 0.72]
+    ];
+    let noteIdx = 0;
+
+    function playNextNote() {
+      if (!isPlaying || !audioCtx) return;
+      const [freq, dur] = MELODY[noteIdx % MELODY.length];
+      noteIdx++;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.075, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur + 0.35);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur + 0.4);
+
+      melodyTimer = setTimeout(playNextNote, dur * 1000);
+    }
+
+    function toggleMusic() {
+      isPlaying = !isPlaying;
+      vinylDisc.classList.toggle("playing", isPlaying);
+      playIcon.textContent = isPlaying ? "❚❚" : "▶";
+      songStatus.textContent = isPlaying ? "Now playing ♥" : "Tap the record to play";
+
+      if (CONFIG.songUrl) {
+        if (isPlaying) {
+          audioPlayer.play().catch(() => {});
+        } else {
+          audioPlayer.pause();
+        }
+      } else {
+        if (isPlaying) {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          playNextNote();
+        } else {
+          clearTimeout(melodyTimer);
+        }
+      }
+    }
+
+    vinylBtn.addEventListener("click", toggleMusic);
+
+    /* ============================================================
+       SECRET MESSAGE GIFT BOX REVEAL
+       ============================================================ */
+    const giftBtn = document.getElementById("gift-btn");
+    const secretNote = document.getElementById("secret-note");
+
+    giftBtn.addEventListener("click", () => {
+      giftBtn.style.opacity = "0";
+      giftBtn.style.transform = "scale(0.85)";
+      setTimeout(() => {
+        giftBtn.style.display = "none";
+        secretNote.style.display = "block";
+        requestAnimationFrame(() => {
+          secretNote.classList.add("open");
+        });
+      }, 320);
+    });
+  </script>
+</body>
+</html>
